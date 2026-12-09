@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="sign_oca_evidence_view_list" model="ir.ui.view">
+        <field name="model">sign.oca.evidence</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="sequence_number" optional="hide" />
+                <field name="signed_on" />
+                <field name="signer_name" />
+                <field name="signer_email" />
+                <field name="res_model" optional="show" />
+                <field name="res_id" optional="hide" />
+                <field name="method" />
+                <field name="ip_address" optional="show" />
+                <field name="consent_accepted" optional="hide" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+                <field
+                    name="integrity_state"
+                    widget="badge"
+                    decoration-success="integrity_state == 'intact'"
+                    decoration-danger="integrity_state == 'altered'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="sign_oca_evidence_view_form" model="ir.ui.view">
+        <field name="model">sign.oca.evidence</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button
+                        name="action_print_certificate"
+                        type="object"
+                        string="Print Certificate"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_open_record"
+                        type="object"
+                        string="Open Signed Record"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="signer_name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Signer" name="signer">
+                            <field name="signer_email" />
+                            <field name="partner_id" />
+                            <field name="user_id" />
+                            <field name="signed_on" />
+                            <field name="method" />
+                            <field name="ip_address" />
+                            <field name="user_agent" />
+                        </group>
+                        <group string="Integrity" name="integrity">
+                            <field
+                                name="integrity_state"
+                                widget="badge"
+                                decoration-success="integrity_state == 'intact'"
+                                decoration-danger="integrity_state == 'altered'"
+                            />
+                            <field name="res_model" />
+                            <field name="res_id" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="sequence_number" />
+                            <field name="document_hash" />
+                            <field name="signature_hash" />
+                            <field name="previous_hash" />
+                            <field name="evidence_hash" />
+                        </group>
+                    </group>
+                    <group string="Signature" name="signature">
+                        <field
+                            name="signature"
+                            widget="image"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                    </group>
+                    <group string="Consent" name="consent">
+                        <field name="consent_accepted" />
+                        <field name="consent_text" nolabel="1" colspan="2" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sign_oca_evidence_view_search" model="ir.ui.view">
+        <field name="model">sign.oca.evidence</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="signer_name" />
+                <field name="signer_email" />
+                <field name="res_model" />
+                <field name="ip_address" />
+                <filter
+                    name="without_consent"
+                    string="Without Consent"
+                    domain="[('consent_accepted', '=', False)]"
+                />
+                <filter
+                    name="group_res_model"
+                    string="Signed Model"
+                    context="{'group_by': 'res_model'}"
+                />
+                <filter
+                    name="group_company"
+                    string="Company"
+                    context="{'group_by': 'company_id'}"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="sign_oca_evidence_action" model="ir.actions.act_window">
+        <field name="name">E-signature Evidence</field>
+        <field name="res_model">sign.oca.evidence</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <menuitem
+        id="sign_oca_evidence_menu"
+        action="sign_oca_evidence_action"
+        parent="base.menu_security"
+        groups="base.group_system"
+        sequence="90"
+    />
+</odoo>
