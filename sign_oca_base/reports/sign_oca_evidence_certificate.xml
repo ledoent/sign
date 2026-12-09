@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="action_report_sign_oca_evidence" model="ir.actions.report">
+        <field name="name">E-signature Certificate</field>
+        <field name="model">sign.oca.evidence</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sign_oca_base.report_sign_oca_evidence</field>
+        <field
+            name="print_report_name"
+        >'E-signature certificate - %s' % object.signer_name</field>
+        <field name="binding_model_id" ref="model_sign_oca_evidence" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_sign_oca_evidence">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>E-signature Certificate</h2>
+                        <table class="table table-sm o_sign_oca_evidence">
+                            <tbody>
+                                <tr>
+                                    <th>Signer</th>
+                                    <td>
+                                        <span t-field="o.signer_name" />
+                                        <span t-if="o.signer_email">
+                                            (<span t-field="o.signer_email" />)
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Signed on (UTC)</th>
+                                    <td>
+                                        <span
+                                            t-field="o.signed_on"
+                                            t-options="{'widget': 'datetime', 'tz_name': 'UTC'}"
+                                        />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Method</th>
+                                    <td>
+                                        <span t-field="o.method" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>IP address</th>
+                                    <td>
+                                        <span t-field="o.ip_address" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Browser</th>
+                                    <td>
+                                        <span t-field="o.user_agent" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Consent</th>
+                                    <td>
+                                        <span t-if="o.consent_accepted">Accepted:</span>
+                                        <span t-else="">Not accepted:</span>
+                                        <span t-field="o.consent_text" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Signed record</th>
+                                    <td>
+                                        <span t-field="o.res_model" /> #<span
+                                        t-field="o.res_id"
+                                    />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Document hash (SHA-256)</th>
+                                    <td class="text-break">
+                                        <span t-field="o.document_hash" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Signature hash (SHA-256)</th>
+                                    <td class="text-break">
+                                        <span t-field="o.signature_hash" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Chain position</th>
+                                    <td>
+                                        <span t-field="o.sequence_number" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Previous hash</th>
+                                    <td class="text-break">
+                                        <span t-field="o.previous_hash" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Evidence hash</th>
+                                    <td class="text-break">
+                                        <span t-field="o.evidence_hash" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Integrity when printed</th>
+                                    <td>
+                                        <span t-field="o.integrity_state" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="o.signature" class="mt-4">
+                            <h4>Signature</h4>
+                            <img
+                                t-att-src="image_data_uri(o.signature)"
+                                style="max-height: 120px; max-width: 100%;"
+                                alt="Signature"
+                            />
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
