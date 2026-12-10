@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="survey_question_form" model="ir.ui.view">
+        <field name="name">survey.question.form.survey_sign_oca</field>
+        <field name="model">survey.question</field>
+        <field name="inherit_id" ref="survey.survey_question_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='options']/group" position="inside">
+                <group
+                    string="Printed Form"
+                    name="sign_oca_form"
+                    invisible="not sign_template_id"
+                >
+                    <field name="sign_template_id" invisible="1" />
+                    <field name="sign_item_id" />
+                    <field
+                        name="sign_name_item_id"
+                        invisible="question_type != 'signature'"
+                    />
+                    <field
+                        name="sign_date_item_id"
+                        invisible="question_type != 'signature'"
+                    />
+                </group>
+            </xpath>
+            <xpath
+                expr="//field[@name='suggested_answer_ids']/list/field[@name='value']"
+                position="after"
+            >
+                <field name="sign_template_id" column_invisible="1" />
+                <field
+                    name="sign_item_id"
+                    optional="show"
+                    column_invisible="not parent.sign_template_id or parent.question_type == 'matrix'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
