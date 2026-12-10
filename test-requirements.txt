@@ -1,0 +1,9 @@
+odoo-addon-sign_oca @ git+https://github.com/ledoent/sign.git@20.0-mig-sign_oca#subdirectory=sign_oca
+odoo-addon-sign_oca_base @ git+https://github.com/ledoent/sign.git@20.0-add-sign_oca_base#subdirectory=sign_oca_base
+odoo-addon-survey_signature @ git+https://github.com/ledoent/survey.git@20.0-add-survey_signature#subdirectory=survey_signature
+odoo-addon-survey_contact_generation @ git+https://github.com/ledoent/survey.git@20.0-mig-survey_contact_generation#subdirectory=survey_contact_generation
+odoo-addon-survey_contact_prefill @ git+https://github.com/ledoent/survey.git@20.0-add-survey_contact_prefill#subdirectory=survey_contact_prefill
+odoo-addon-survey_question_type_model_selection @ git+https://github.com/ledoent/survey.git@20.0-mig-survey_question_type_model_selection#subdirectory=survey_question_type_model_selection
+odoo-addon-survey_contact_generation_model_selection @ git+https://github.com/ledoent/survey.git@20.0-mig-survey_contact_generation_model_selection#subdirectory=survey_contact_generation_model_selection
+odoo-addon-survey_question_type_address @ git+https://github.com/ledoent/survey.git@20.0-add-survey_question_type_address#subdirectory=survey_question_type_address
+odoo-addon-survey_contact_address @ git+https://github.com/ledoent/survey.git@20.0-add-survey_contact_address#subdirectory=survey_contact_address

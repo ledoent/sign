@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="survey_question_form" model="ir.ui.view">
+        <field name="name">survey.question.form.survey_sign_oca_address</field>
+        <field name="model">survey.question</field>
+        <field name="inherit_id" ref="survey_sign_oca.survey_question_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sign_oca_form']" position="inside">
+                <field
+                    name="sign_address_street_item_id"
+                    invisible="question_type != 'address'"
+                />
+                <field
+                    name="sign_address_street2_item_id"
+                    invisible="question_type != 'address'"
+                />
+                <field
+                    name="sign_address_city_item_id"
+                    invisible="question_type != 'address'"
+                />
+                <field
+                    name="sign_address_state_item_id"
+                    invisible="question_type != 'address'"
+                />
+                <field
+                    name="sign_address_zip_item_id"
+                    invisible="question_type != 'address'"
+                />
+                <field
+                    name="sign_address_country_item_id"
+                    invisible="question_type != 'address'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
