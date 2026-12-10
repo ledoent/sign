@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- A whole address in one box, on one line. -->
+    <record id="sign_field_address" model="sign.oca.field">
+        <field name="name">Address</field>
+        <field name="field_type">text</field>
+    </record>
+    <!-- One part of an address each. When a survey's questions are created
+         from the form, a street box starts an address question, and the
+         other parts after it in the same section join that question. -->
+    <record id="sign_field_address_street" model="sign.oca.field">
+        <field name="name">Address: street</field>
+        <field name="field_type">text</field>
+    </record>
+    <record id="sign_field_address_street2" model="sign.oca.field">
+        <field name="name">Address: line 2</field>
+        <field name="field_type">text</field>
+    </record>
+    <record id="sign_field_address_city" model="sign.oca.field">
+        <field name="name">Address: city</field>
+        <field name="field_type">text</field>
+    </record>
+    <record id="sign_field_address_state" model="sign.oca.field">
+        <field name="name">Address: state</field>
+        <field name="field_type">text</field>
+    </record>
+    <record id="sign_field_address_zip" model="sign.oca.field">
+        <field name="name">Address: ZIP code</field>
+        <field name="field_type">text</field>
+    </record>
+    <record id="sign_field_address_country" model="sign.oca.field">
+        <field name="name">Address: country</field>
+        <field name="field_type">text</field>
+    </record>
+</odoo>
