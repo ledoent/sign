@@ -8,6 +8,6 @@ question type.
 
 This module adds address field types to Sign OCA forms. When a survey's
 questions are created from the form, the street box and the City, State,
-ZIP code, second line and country boxes below it in the same section become
-**one address question**, and each part is printed back in its own box. The
-state prints by its code, as forms ask for it ("PA").
+ZIP code, second line and country boxes that belong to it become **one
+address question**, and each part is printed back in its own box. The state
+prints by its code, as forms ask for it ("PA").
