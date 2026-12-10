@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="survey_survey_view_form" model="ir.ui.view">
+        <field name="name">survey.survey.form.survey_sign_oca</field>
+        <field name="model">survey.survey</field>
+        <field name="inherit_id" ref="survey_signature.survey_survey_view_form" />
+        <field name="arch" type="xml">
+            <field name="signed_copy_mail_template_id" position="before">
+                <field name="sign_template_id" placeholder="List the answers" />
+                <button
+                    name="action_sign_template_create_questions"
+                    type="object"
+                    string="Create questions from the form"
+                    class="btn-link ps-0"
+                    icon="add"
+                    colspan="2"
+                    invisible="not sign_template_id"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

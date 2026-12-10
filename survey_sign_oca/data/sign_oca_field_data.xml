@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Ledo Enterprises
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Filled from the signature in the same section of the form, when a
+         survey's questions are created from it, rather than asked again. -->
+    <record id="sign_field_signer_name" model="sign.oca.field">
+        <field name="name">Signer name</field>
+        <field name="field_type">text</field>
+        <field name="default_value">name</field>
+    </record>
+    <record id="sign_field_signing_date" model="sign.oca.field">
+        <field name="name">Signing date</field>
+        <field name="field_type">text</field>
+    </record>
+</odoo>
