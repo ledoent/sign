@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 import base64
 from io import BytesIO
+from types import SimpleNamespace
 
 from reportlab.pdfgen import canvas
 
@@ -269,3 +270,13 @@ class TestSurveySignOca(SurveySignatureCase):
             .decode()
         )
         self.assertIn("Company name", html)
+
+    def test_record_answer_prints_by_name(self):
+        """A state prints as its code, a country by its bare name."""
+        user_input = self.env["survey.user_input"]
+        for record, printed in (
+            (self.env.ref("base.state_us_39"), "PA"),
+            (self.env.ref("base.us"), "United States"),
+        ):
+            line = SimpleNamespace(answer_type="model", value_model=record)
+            self.assertEqual(user_input._sign_oca_text(line), printed)

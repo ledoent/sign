@@ -79,7 +79,22 @@ class SurveyUserInput(models.Model):
             return format_datetime(self.env, line.value_datetime)
         if line.answer_type == "signature":
             return line.value_signature_name
+        # A record answer, such as survey_question_type_model_selection's
+        record = getattr(line, "value_model", False)
+        if record:
+            return self._sign_oca_record_text(record)
         return line.display_name
+
+    def _sign_oca_record_text(self, record):
+        """How a record answer prints on a form.
+
+        A state by its code, as forms ask for it ("PA"); any other record by its
+        name, without the qualifiers its display name may add.
+        """
+        if record._name == "res.country.state":
+            return record.code
+        rec_name = record._rec_name
+        return record[rec_name] if rec_name else record.display_name
 
     def _sign_oca_filled_pdf(self):
         """The printed form with this participation's answers in place."""
