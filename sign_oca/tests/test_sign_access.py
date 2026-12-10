@@ -75,6 +75,14 @@ class TestSignAccess(SignOcaCommon, BaseCommon):
             .search_count([("id", "=", self.request.id)])
         )
 
+    def test_admin_is_sign_administrator(self):
+        # Installing the module makes the administrator a Sign administrator,
+        # as on 16.0: without it, the admin cannot open Sign at all.
+        self.assertIn(
+            self.env.ref("base.user_admin"),
+            self.env.ref("sign_oca.sign_oca_group_admin").user_ids,
+        )
+
     def test_stranger_cannot_read_request(self):
         """An internal user who neither follows nor signs sees nothing.
 
