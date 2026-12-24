@@ -1,13 +1,15 @@
 # Copyright 2023 Dixmit
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import base64
+import hashlib
 from io import BytesIO
 from unittest.mock import patch
 
 from lxml import html
 
 from odoo.tests import Form
-from odoo.tools.pdf import PdfReader
+from odoo.tools.pdf import PdfReader, PdfWriter
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -378,3 +380,58 @@ class TestSign(SignOcaCommon, BaseCommon):
         signer.inalterable_hash = signer._get_new_hash(signer.secure_sequence_number)
         signer_2.invalidate_recordset()
         self.assertTrue(signer_2.altered_hash)
+
+    def test_sign_multi_page_twice(self):
+        """Each signer draws on their own page and keeps every other page."""
+        writer = PdfWriter()
+        for _index in range(3):
+            # A new reader each time, so the pages do not share their content
+            source = PdfReader(BytesIO(base64.b64decode(self.data)))
+            writer.add_page(source.pages[0])
+        stream = BytesIO()
+        writer.write(stream)
+        request = self.env["sign.oca.request"].create(
+            {
+                "data": base64.b64encode(stream.getvalue()).decode("ascii"),
+                "name": "Three pages",
+                "signer_ids": [
+                    (0, 0, {"partner_id": partner.id, "role_id": role.id})
+                    for partner, role in (
+                        (self.signer, self.role_customer),
+                        (self.partner, self.role_supervisor),
+                    )
+                ],
+            }
+        )
+        for page, role in ((1, self.role_customer), (3, self.role_supervisor)):
+            request.add_item(
+                {
+                    "field_id": self.env.ref("sign_oca.sign_field_name").id,
+                    "role_id": role.id,
+                    "page": page,
+                    "position_x": 10,
+                    "position_y": 10,
+                    "width": 40,
+                    "height": 10,
+                    "required": True,
+                }
+            )
+        request.action_send()
+        names = {self.role_customer: "First Name", self.role_supervisor: "Second Name"}
+        for signer in request.signer_ids:
+            items = signer.get_info()["items"]
+            for item in items.values():
+                if item["role_id"] == signer.role_id.id:
+                    item["value"] = names[signer.role_id]
+            signer.action_sign(items)
+            content = request.data.content
+            self.assertEqual(signer.signature_hash, hashlib.sha1(content).hexdigest())
+            self.assertEqual(request.current_hash, signer.signature_hash)
+        texts = [page.extract_text() for page in PdfReader(BytesIO(content)).pages]
+        self.assertEqual(len(texts), 3)
+        self.assertIn("First Name", texts[0])
+        self.assertNotIn("Second Name", texts[0])
+        self.assertNotIn("Name", texts[1])
+        self.assertIn("Second Name", texts[2])
+        self.assertNotIn("First Name", texts[2])
+        self.assertEqual(request.state, "2_signed")

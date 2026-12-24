@@ -503,23 +503,17 @@ class SignOcaRequestSigner(models.Model):
 
         input_data = BytesIO(self.request_id.data.content)
         reader = PdfReader(input_data)
-        output = PdfWriter()
-        pages = {}
-        for page_number in range(1, len(reader.pages) + 1):
-            pages[page_number] = reader.pages[page_number - 1]
+        output = PdfWriter(clone_from=reader)
 
         for key in signatory_data:
             if signatory_data[key]["role_id"] == self.role_id.id:
                 signatory_data[key] = items[key]
                 self._check_signable(items[key])
                 item = items[key]
-                page = pages[item["page"]]
+                page = output.pages[item["page"] - 1]
                 new_page = self._get_pdf_page(item, page.mediabox)
                 if new_page:
                     page.merge_page(new_page)
-                pages[item["page"]] = page
-        for page in pages.values():
-            output.add_page(page)
         output_stream = BytesIO()
         output.write(output_stream)
         output_stream.seek(0)
